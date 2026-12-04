@@ -1,44 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#2B2420">
-  <meta name="description" content="Akses aplikasi kasir dan operasional Menteri Cafe.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png" sizes="192x192">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <title>Menteri Cafe POS</title>
-  <style>
-    :root{color-scheme:light;--ink:#2B2420;--green:#3F6D4E;--gold:#B8752F;--paper:#FAF7F2;--line:#E8E1D6}
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial, sans-serif;background:var(--paper);color:var(--ink)}
-    .app{height:100dvh;display:grid;grid-template-rows:auto 1fr;overflow:hidden;padding-top:env(safe-area-inset-top)}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--ink);color:#fff;min-height:62px}
-    .brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{width:38px;height:38px;border-radius:10px}.brand strong{display:block;font-size:15px}.brand small{display:block;color:#e4d9ca;font-size:11px;margin-top:3px}
-    .actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px;white-space:nowrap}.primary{background:var(--gold);color:#fff}.secondary{background:#ffffff1c;color:#fff;border:1px solid #ffffff35}
-    main{min-height:0;position:relative}.frame{width:100%;height:100%;border:0;background:#fff}.notice{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 5px 24px #0002;font-size:12px;line-height:1.5;display:none}.notice.show{display:block}.notice a{color:var(--green);font-weight:bold}
-    @media(max-width:600px){header{padding:8px 10px;min-height:56px}.brand img{width:32px;height:32px}.brand strong{font-size:13px}.brand small{font-size:10px}.btn{padding:9px 10px;font-size:11px}.secondary{display:none}}
-    @media(min-width:1100px){header{padding-inline:22px}.brand strong{font-size:17px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="menteri-build" content="V28-UNIVERSAL-QR-UIUX-MODULAR-GITHUB">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Menteri Cafe POS</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #111827;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  #app {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #fff;
+  }
+  #loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #111827;
+    color: #f9fafb;
+    z-index: 10;
+    transition: opacity .3s ease;
+    text-align: center;
+    padding: 24px;
+  }
+  #loader.hide { opacity: 0; pointer-events: none; }
+  .spinner {
+    width: 42px; height: 42px;
+    border: 4px solid rgba(255,255,255,.2);
+    border-top-color: #f59e0b;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #loader h1 { font-size: 20px; margin: 0; font-weight: 700; }
+  #loader p { font-size: 14px; margin: 0; color: #9ca3af; }
+  #fallback { display: none; margin-top: 8px; }
+  #fallback a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #f59e0b;
+    color: #111827;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+</style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="brand"><img src="./icons/icon-192.png" alt="Menteri Cafe"><div><strong>MENTERI CAFE POS</strong><small>Aplikasi kasir & operasional</small></div></div>
-    <div class="actions"><button class="btn secondary" id="installBtn" hidden>Install aplikasi</button><a class="btn primary" href="https://script.google.com/macros/s/AKfycbxqX6Nrkadg4gJoRYWSJI00kikPRSwxtkU72-b33aakGoyQ-EWoEALtFPkw2DCUgmtT/exec" target="_blank" rel="noopener">Buka aplikasi ↗</a></div>
-  </header>
-  <main>
-    <iframe class="frame" id="posFrame" title="Menteri Cafe POS" allow="clipboard-read; clipboard-write; geolocation; camera" referrerpolicy="strict-origin-when-cross-origin" src="https://script.google.com/macros/s/AKfycby05d26XpqHga8TSMOjJg6rdtsx80Ioq2YMgjRyxmfSFnQro6HlBp5l1l4729KPJN1y/exec"></iframe>
-    <div class="notice" id="frameNotice">Jika aplikasi tidak tampil di dalam bingkai karena kebijakan keamanan Google, tekan <a href="https://script.google.com/macros/s/AKfycby05d26XpqHga8TSMOjJg6rdtsx80Ioq2YMgjRyxmfSFnQro6HlBp5l1l4729KPJN1y/exec" target="_blank" rel="noopener">Buka aplikasi</a>. Seluruh proses transaksi tetap berjalan di aplikasi Google Apps Script.</div>
-  </main>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <h1>Menteri Cafe POS</h1>
+  <p>Memuat aplikasi…</p>
+  <div id="fallback">
+    <p style="margin-bottom:10px">Aplikasi lama dimuat?</p>
+    <a id="openDirect" href="#" target="_blank" rel="noopener">Buka langsung</a>
+  </div>
 </div>
+
+<iframe
+  id="app"
+  title="Menteri Cafe POS"
+  allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; bluetooth; geolocation"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
 <script>
-  let installPrompt;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=document.getElementById('installBtn');b.hidden=false;b.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;b.hidden=true},{once:true});});
-  window.addEventListener('appinstalled',()=>{document.getElementById('installBtn').hidden=true;});
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  // A cross-origin frame cannot be inspected reliably. Show the direct-open fallback after a short delay.
-  setTimeout(()=>document.getElementById('frameNotice').classList.add('show'),9000);
+(function () {
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxnkJtSZbkwejOyPtadtbGidnRZnaMtXql67DiiC5oaG7x51_cvlqkrNrKZzjCR-qAL/exec';
+
+  // Teruskan query string (?mode=qr&table=5, dll.) ke Apps Script
+  var target = APP_URL + (window.location.search || '') + (window.location.hash || '');
+
+  var iframe   = document.getElementById('app');
+  var loader   = document.getElementById('loader');
+  var fallback = document.getElementById('fallback');
+  var direct   = document.getElementById('openDirect');
+
+  direct.href = target;
+  iframe.src  = target;
+
+  iframe.addEventListener('load', function () {
+    loader.classList.add('hide');
+    setTimeout(function () { loader.style.display = 'none'; }, 350);
+  });
+
+  // Jika 12 detik belum termuat, tampilkan tombol buka langsung
+  setTimeout(function () {
+    if (loader.style.display !== 'none') fallback.style.display = 'block';
+  }, 12000);
+})();
 </script>
 </body>
 </html>
